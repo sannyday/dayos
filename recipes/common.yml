@@ -335,6 +335,7 @@ modules:
       enabled:
         - hyprpolkitagent.service
         - dayos-chezmoi.service
+        - dayos-nix-flake.service
 
   # Kernel arguments for Intel IOMMU passthrough.
   - type: kargs

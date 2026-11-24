@@ -20,18 +20,20 @@ modules live in [`recipes/common.yml`](recipes/common.yml).
 - **greetd + tuigreet 0.11.1**, a lightweight login manager with Rose Pine
   theme, matrix background, and `Alt+C/S/P/B` menus
 - **Nix** with the daemon enabled and `/nix` bind-mounted from `/var/home/nix`;
-  Nix trust is aligned with the UID 1000 account at boot
+  Nix trust is aligned with the UID 1000 account at boot; the
+  `dayos-nix-flake` user service installs `~/.config/nix` once after login
 - **Nerd Fonts** from the `aquacash5/nerd-fonts` COPR
 - **Default Flatpaks** from Flathub, installed by a boot-time timer rather
-  than baked into the image
+  than baked into the image; the Nix flake is handled the same way by a
+  first-login user service
 - Desktop tools: Ghostty, Fuzzel, cliphist, Noctalia, GParted, VeraCrypt,
   ecryptfs, proxychains-ng, and the `lgl-vm-curator` helper
 - **System configuration** from [`files/00-init/`](files/00-init):
   GRUB menu timeout, `rpm-ostreed` staging of automatic updates,
   podman socket, and relocation of Flatpak data to `/var/home/flatpak`
 - **systemd units** from [`files/systemd/system/`](files/systemd/system) for the
-  Nix mount/copy/group setup, UID 1000 user configuration, greetd, and the
-  Flatpak relocation service
+  Nix mount/copy/group setup, UID 1000 user configuration, greetd, the
+  Flatpak relocation service, and the first-login Nix flake install
 
 ## Flatpaks
 
@@ -168,7 +170,9 @@ cosign.pub                # public key for image verification
   `files/06-autologin/` or `files/06-vm/` (for example
   `files/00-init/etc/default/grub`). `files/systemd/` is untouched.
 - Put systemd units under `files/systemd/system/`; the `systemd` module copies
-  them to `/usr/lib/systemd/system` and enables them.
+  them to `/usr/lib/systemd/system` and enables them. User units go under
+  `files/systemd/user/`; `dayos-nix-flake.service` installs `~/.config/nix`
+  once, after `dayos-chezmoi.service`.
 - `files/00-init/etc/fstab.tower` and `files/00-init/etc/crypttab.tower` are
   reference copies for the `tower` machine and are **not** applied because of
   the `.tower` suffix. Rename them if you want them to take effect.
@@ -185,7 +189,8 @@ cosign.pub                # public key for image verification
   NVIDIA stack. `recipes/virtual.yml` has no guards.
 - Session entries are `files/05-sessions/.../hyprland.desktop` (`Name=hyprland`,
   `Exec=/usr/bin/uwsm start -e -D Hyprland start-hyprland`) and
-  `terminal.desktop` (`Name=terminal`).
+  `terminal.desktop` (`Name=terminal`). The package's `hyprland-uwsm.desktop`
+  and `hyprland.desktop` are removed before ours is copied.
 
 ## License
 

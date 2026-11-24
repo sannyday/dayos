@@ -41,6 +41,7 @@ modules:
       - |
         set -euxo pipefail
         rm -f /usr/share/wayland-sessions/hyprland.desktop
+        rm -f /usr/share/wayland-sessions/hyprland-uwsm.desktop
 
   - type: files
     files:

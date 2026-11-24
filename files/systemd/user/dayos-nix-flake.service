@@ -1,0 +1,15 @@
+[Unit]
+Description=Install the Nix flake from ~/.config/nix
+After=dayos-chezmoi.service
+ConditionPathExists=%h/.config/nix/flake.nix
+ConditionPathExists=!%S/dayos/nix-flake-installed
+
+[Service]
+Type=oneshot
+StateDirectory=dayos
+ExecStart=/usr/bin/nix profile install %h/.config/nix
+ExecStartPost=/usr/bin/touch %S/dayos/nix-flake-installed
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target
