@@ -2,13 +2,11 @@
 Description=Install the Nix flake from ~/.config/nix
 After=dayos-chezmoi.service
 ConditionPathExists=%h/.config/nix/flake.nix
-ConditionPathExists=!%S/dayos/nix-flake-installed
 
 [Service]
 Type=oneshot
-StateDirectory=dayos
+ExecCondition=/bin/sh -c 'test "$(/usr/bin/nix profile list | /usr/bin/grep baznix | /usr/bin/wc -l)" -eq 0'
 ExecStart=/usr/bin/nix profile install %h/.config/nix
-ExecStartPost=/usr/bin/touch %S/dayos/nix-flake-installed
 RemainAfterExit=yes
 
 [Install]
