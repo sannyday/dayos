@@ -1,0 +1,16 @@
+# Vial raw-HID access for keyboards.
+#
+# Vial opens the keyboard through its USB raw HID interface (HID usage page
+# 0xFF60, the QMK/VIA console and Vial protocol), which Linux exposes as
+# /dev/hidrawN. Those nodes are root-only out of the box, so Vial reports no
+# device or "permission denied" without a rule like this one.
+#
+# TAG+="uaccess" gives the user of the active logind seat an ACL on the node,
+# so no shared group (plugdev, dialout, ...) is needed and only the person
+# logged in at the machine gets access.
+#
+# 0xe126 is Ergohaven (M4CR0Pad v2, Imperial44 v1/v2). The rule deliberately
+# matches the vendor only, so every present and future Ergohaven board and
+# every interface of it is covered; add one more line per vendor if another
+# Vial keyboard shows up (check `lsusb` for its ID).
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="e126", MODE="0660", TAG+="uaccess"

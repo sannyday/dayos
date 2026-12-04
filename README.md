@@ -34,6 +34,9 @@ modules live in [`recipes/common.yml`](recipes/common.yml).
 - **systemd units** from [`files/systemd/system/`](files/systemd/system) for the
   Nix mount/copy/group setup, UID 1000 user configuration, greetd, the
   Flatpak relocation service, and the first-login Nix flake install
+- **udev rules** from [`files/07-udev/`](files/07-udev) that grant the logged-in
+  user raw HID access to Vial-capable keyboards (Ergohaven) and Ledger
+  hardware wallets, so Vial and Ledger Wallet App work without `sudo`
 
 ## Flatpaks
 

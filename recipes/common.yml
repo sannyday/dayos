@@ -337,6 +337,13 @@ modules:
         - dayos-chezmoi.service
         - dayos-nix-flake.service
 
+  # udev rules that hand the logged-in user raw HID access to Vial-capable
+  # keyboards and Ledger hardware wallets (see files/07-udev).
+  - type: files
+    files:
+      - source: 07-udev
+        destination: /
+
   # Kernel arguments for Intel IOMMU passthrough.
   - type: kargs
     arch: x86_64

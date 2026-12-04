@@ -1,0 +1,14 @@
+# Ledger hardware wallets (Nano S, Nano X, Stax, Flex, ...).
+#
+# Ledger Wallet App (like Ledger Live before it) talks to the device over the
+# vendor HID interface, i.e. /dev/hidrawN, which is root-only by default.
+#
+# Ledger's own udev file (LedgerHQ/udev-rules, 20-hw1.rules) lists every
+# product ID individually. They all share vendor ID 0x2c97 and the product ID
+# changes with the running applet, so matching the vendor is equivalent and
+# keeps working after firmware/app updates.
+#
+# TAG+="uaccess" hands the active logind seat user an ACL on the node; the
+# second rule also covers /dev/bus/usb/* for libusb-based tools.
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2c97", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="2c97", MODE="0660", TAG+="uaccess"
