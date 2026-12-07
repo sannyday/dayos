@@ -22,12 +22,14 @@ modules live in [`recipes/common.yml`](recipes/common.yml).
 - **Nix** with the daemon enabled and `/nix` bind-mounted from `/var/home/nix`;
   Nix trust is aligned with the UID 1000 account at boot; the
   `dayos-nix-flake` user service installs `~/.config/nix` once after login
-- **Nerd Fonts** from the `aquacash5/nerd-fonts` COPR
+- **Nerd Fonts** from the `aquacash5/nerd-fonts` COPR, plus the variable Noto
+  CJK fonts for Chinese, Japanese, and Korean text
 - **Default Flatpaks** from Flathub, installed by a boot-time timer rather
   than baked into the image; the Nix flake is handled the same way by a
   first-login user service
 - Desktop tools: Ghostty, Fuzzel, cliphist, Noctalia, GParted, VeraCrypt,
-  ecryptfs, proxychains-ng, and the `lgl-vm-curator` helper
+  ecryptfs, proxychains-ng, the [Luciole](https://github.com/linuxgamerlife/lgl-luciole)
+  file manager, and the `lgl-vm-curator` helper
 - **System configuration** from [`files/00-init/`](files/00-init):
   GRUB menu timeout, `rpm-ostreed` staging of automatic updates,
   podman socket, and relocation of Flatpak data to `/var/home/flatpak`

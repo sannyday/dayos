@@ -14,6 +14,7 @@ modules:
       copr:
         - bigjapka/VeraCrypt
         - linuxgamerlife/lgl-essentials
+        - linuxgamerlife/lgl-luciole
         - scottames/ghostty
     install:
       packages:
@@ -24,6 +25,7 @@ modules:
         - ghostty
         - gparted
         - jq
+        - lgl-luciole
         - lgl-vm-curator
         - noctalia
         - papirus-icon-theme
@@ -67,6 +69,15 @@ modules:
     install:
       packages:
         - monaspace-nerd-fonts
+
+  # Chinese/Japanese/Korean text. The variable Noto CJK faces cover Chinese
+  # without the 130 MB static Noto Sans CJK package that is removed below.
+  - type: dnf
+    install:
+      packages:
+        - google-noto-sans-cjk-vf-fonts
+        - google-noto-sans-mono-cjk-vf-fonts
+        - google-noto-serif-cjk-vf-fonts
 
   - type: files
     files:
@@ -287,9 +298,6 @@ modules:
         - webkit2gtk4.1
         - javascriptcoregtk6.0
         - javascriptcoregtk4.1
-        - google-noto-serif-cjk-vf-fonts
-        - google-noto-sans-cjk-vf-fonts
-        - google-noto-sans-mono-cjk-vf-fonts
         - gcc
         - gcc-c++
         - clang22-libs
