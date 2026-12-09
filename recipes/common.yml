@@ -14,7 +14,6 @@ modules:
       copr:
         - bigjapka/VeraCrypt
         - linuxgamerlife/lgl-essentials
-        - boobaa/luciole
         - scottames/ghostty
     install:
       packages:
@@ -25,7 +24,7 @@ modules:
         - ghostty
         - gparted
         - jq
-        - luciole
+        - lgl-luciole
         - lgl-vm-curator
         - noctalia
         - papirus-icon-theme
