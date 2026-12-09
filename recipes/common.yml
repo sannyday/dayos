@@ -86,6 +86,12 @@ modules:
       - source: 02-noscripts
         destination: /
 
+  # Rosé Pine love/blue Hyprcursor theme, used by the Hyprland session.
+  - type: files
+    files:
+      - source: 09-cursors
+        destination: /
+
   # Remove KDE applications and Plasma first, while KF6 libraries remain
   # available for their removal scriptlets.
   - type: dnf

@@ -19,6 +19,9 @@ modules live in [`recipes/common.yml`](recipes/common.yml).
   size; Flatpaks are left untouched
 - **greetd + tuigreet 0.11.1**, a lightweight login manager with Rose Pine
   theme, matrix background, and `Alt+C/S/P/B` menus
+- **Rosé Pine love/blue Hyprcursor theme**
+  (`rose-pine-hyprcursor-love-blue`) in `/usr/share/icons` for the Hyprland
+  session
 - **Nix** with the daemon enabled and `/nix` bind-mounted from `/var/home/nix`;
   Nix trust is aligned with the UID 1000 account at boot; the
   `dayos-nix-flake` user service installs `~/.config/nix` once after login
