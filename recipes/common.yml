@@ -17,6 +17,7 @@ modules:
         - scottames/ghostty
     install:
       packages:
+        - clash-meta
         - cliphist
         - ecryptfs-utils
         - age
